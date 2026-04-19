@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Quest Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt"></div>
+
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="ring"></div>
+            <p>SYSTEM INITIALIZING...</p>
+        </div>
+    </div>
+
+    <main id="app-container" class="hidden">
+        <header class="system-header">
+            <h1>[ DRIVING QUEST LOG ]</h1>
+            <div class="status-window">
+                <span>TOTAL DISTANCE CLEARED</span>
+                <span id="total-km">0</span> <span class="unit">KM</span>
+            </div>
+        </header>
+
+        <section class="log-panel">
+            <h2>ACTIVITY LOG</h2>
+            <div id="entries-list">
+                </div>
+        </section>
+    </main>
+
+    <button id="fab-add" class="fab">
+        <span class="fab-icon">⟡</span>
+    </button>
+
+    <div id="entry-modal" class="modal-overlay">
+        <div class="modal-content system-window">
+            <h2 id="form-title">NEW LOG ENTRY</h2>
+            <form id="entry-form">
+                <input type="hidden" id="entry-id">
+                
+                <div class="input-group">
+                    <label for="date-input">DATE</label>
+                    <input type="date" id="date-input" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="km-input">KILOMETERS (Enter 0 for Leave)</label>
+                    <input type="number" id="km-input" step="0.1" min="0" placeholder="e.g. 15.5 or 0" required>
+                </div>
+                
+                <button type="submit" id="submit-btn" class="system-btn">CONFIRM ENTRY</button>
+                <button type="button" id="cancel-btn" class="system-btn cancel-btn">CANCEL</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
