@@ -6,9 +6,7 @@
     <title>System Quest Log</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    
     <meta name="theme-color" content="#020408">
-
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Quest Log">
@@ -20,60 +18,101 @@
     <div id="loading-screen">
         <div class="loader-content">
             <div class="ring"></div>
-            <p>SYSTEM INITIALIZING...</p>
+            <p>SYSTEM REBOOTING...</p>
         </div>
     </div>
 
     <main id="app-container" class="hidden">
+        <div id="daily-quest-banner" class="system-banner pending">
+            [ DAILY QUEST: PENDING ]
+        </div>
+
         <header class="system-header">
-            <h1>[ DRIVING QUEST LOG ]</h1>
-            <div class="status-window">
-                <span>TOTAL DISTANCE CLEARED</span>
-                <span id="total-km">0</span> <span class="unit">KM</span>
+            <h1>[ Driving  Log ]</h1>
+            
+            <div class="tab-container">
+                <div class="tab active-tab" id="tab-btn-logs">
+                    <span class="tab-label">TOTAL DISTANCE</span>
+                    <span class="tab-value"><span id="total-km">0</span><span class="unit">KM</span></span>
+                </div>
+                <div class="tab" id="tab-btn-stats">
+                    <span class="tab-label">TOTAL DAYS</span>
+                    <span class="tab-value"><span id="total-days">0</span><span class="unit">D</span></span>
+                </div>
             </div>
         </header>
 
-        <section class="log-panel">
+        <section id="view-logs" class="view-panel active-view">
             <h2>ACTIVITY LOG</h2>
-            <div id="entries-list">
+            <div id="entries-list"></div>
+        </section>
+
+        <section id="view-stats" class="view-panel hidden-view">
+            <h2>SYSTEM ANALYTICS</h2>
+            
+            <div class="chart-wrapper">
+                <div class="ring-chart" id="stats-ring">
+                    <div class="ring-inner">
+                        <span id="chart-percentage">0%</span>
+                        <span class="chart-label">CLEARED</span>
+                    </div>
                 </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-title">DRIVEN</span>
+                    <span class="stat-number blue" id="stat-driven">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">LEAVE</span>
+                    <span class="stat-number orange" id="stat-leave">0</span>
+                </div>
+            </div>
         </section>
     </main>
 
-    <button id="fab-add" class="fab">
-        <span class="fab-icon">⟡</span>
-    </button>
+    <button id="fab-add" class="fab"><span class="fab-icon">⟡</span></button>
 
     <div id="entry-modal" class="modal-overlay">
         <div class="modal-content system-window">
             <h2 id="form-title">NEW LOG ENTRY</h2>
             <form id="entry-form">
                 <input type="hidden" id="entry-id">
-                
                 <div class="input-group">
-                    <label for="date-input">DATE</label>
+                    <label>DATE</label>
                     <input type="date" id="date-input" required>
                 </div>
-                
                 <div class="input-group">
-                    <label for="km-input">KILOMETERS (Enter 0 for Leave)</label>
+                    <label>KILOMETERS (Enter 0 for Leave)</label>
                     <input type="number" id="km-input" step="0.1" min="0" placeholder="e.g. 15.5 or 0" required>
                 </div>
-                
                 <button type="submit" id="submit-btn" class="system-btn">CONFIRM ENTRY</button>
-                <button type="button" id="cancel-btn" class="system-btn cancel-btn">CANCEL</button>
+                <button type="button" class="system-btn cancel-btn close-modal-btn">CANCEL</button>
             </form>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-overlay">
+        <div class="modal-content system-window details-window">
+            <h2>[ QUEST DETAILS ]</h2>
+            <div class="details-body">
+                <div class="detail-row"><span class="lbl">DATE:</span><span id="detail-date" class="val"></span></div>
+                <div class="detail-row"><span class="lbl">STATUS:</span><span id="detail-status" class="val"></span></div>
+                <div class="detail-row"><span class="lbl">DISTANCE:</span><span id="detail-km" class="val" style="font-size:1.5rem; color:#fff;"></span></div>
+            </div>
+            <div class="details-actions">
+                <button id="detail-edit-btn" class="system-btn">EDIT RECORD</button>
+                <button id="detail-delete-btn" class="system-btn cancel-btn">DELETE RECORD</button>
+                <button class="system-btn default-btn close-modal-btn" style="margin-top: 15px;">CLOSE</button>
+            </div>
         </div>
     </div>
 
     <script src="script.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('System Worker Active', reg))
-                    .catch(err => console.error('Worker Failure', err));
-            });
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
         }
     </script>
 </body>
